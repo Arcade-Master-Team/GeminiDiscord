@@ -44,6 +44,37 @@ async def ai(ctx, *, mensaje):
         await ctx.send(f"Error: {e}")
 
 
+#Conversaciónes
+Conversation = ""
+@bot.command()
+async def Conv(ctx, *, mensaje):
+    global Conversation
+    Conversation += f"   User: {mensaje}"
+    try:
+        respuesta = model.generate_content(Conversation)
+        texto = respuesta.text
+        Conversation += f"   Gemini: {texto}"
+
+        partes = dividir_mensaje(texto)
+
+        for parte in partes:
+            await ctx.send(parte)
+
+    except Exception as e:
+        await ctx.send(f"Error: {e}")
+
+@bot.command()
+async def EndConv(ctx):
+    global Conversation
+    Conversation = ""
+    await ctx.send("Conversation Cleared")
+
+@bot.command()
+async def ShowConv(ctx):
+    global Conversation
+    await ctx.send(Conversation)
+
+
 # -------------------------------
 # INICIA EL BOT
 # -------------------------------
